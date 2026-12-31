@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>純聊天 × shhuangmust GitHub 全 repo 介紹 · v7</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--background,#fff); color: var(--foreground,#171717);
+         font-family: var(--font-sans, system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif);
+         font-size: 14px; line-height: 1.65; }
+  a { color: var(--primary,#2563eb); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── Hero：固定深色調，scoped ─────────────────────────── */
+  .hero { position: relative; overflow: hidden; border-radius: var(--radius,16px);
+          background: linear-gradient(130deg,#0b1020 0%,#1e1b4b 45%,#4c1d95 100%);
+          color: #f8fafc; padding: 30px 26px 26px; margin-bottom: 18px; }
+  .hero .blob { position:absolute; border-radius:50%; filter: blur(46px); opacity:.55; pointer-events:none; }
+  .blob.b1 { width:340px; height:340px; background:#7c3aed; top:-120px; right:-60px; animation: drift 14s ease-in-out infinite alternate; }
+  .blob.b2 { width:280px; height:280px; background:#0ea5e9; bottom:-140px; left:-40px; animation: drift 18s ease-in-out infinite alternate-reverse; }
+  .blob.b3 { width:200px; height:200px; background:#f472b6; top:30%; left:45%; opacity:.35; animation: drift 22s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(-46px,34px) scale(1.15); } }
+  .hero .inner { position: relative; z-index: 1; }
+  .hero .face { font-size: 40px; line-height: 1; }
+  .hero h1 { margin: 8px 0 4px; font-size: 26px; letter-spacing: .5px;
+             background: linear-gradient(90deg,#a5b4fc,#f0abfc,#67e8f9);
+             -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .sub { color: #c7d2fe; max-width: 640px; margin-bottom: 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .badge { padding: 3px 11px; border-radius: 999px; font-size: 12px;
+           background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #e0e7ff;
+           backdrop-filter: blur(4px); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 9px; }
+  .stat { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22);
+          border-radius: 12px; padding: 10px 14px; backdrop-filter: blur(6px); }
+  .stat b { display: block; font-size: 17px; color: #fff; }
+  .stat span { font-size: 11.5px; color: #c7d2fe; }
+
+  /* ── 區塊標題 ─────────────────────────────────────── */
+  h2 { font-size: 17px; margin: 26px 0 4px; display: flex; align-items: center; gap: 8px; }
+  h2 .pill { font-size: 11px; padding: 2px 9px; border-radius: 999px;
+             background: var(--accent,#e5e7eb); color: var(--accent-foreground,#111); }
+  .rule { height: 3px; width: 64px; border-radius: 2px; margin: 6px 0 14px;
+          background: linear-gradient(90deg,#7c3aed,#0ea5e9); }
+  .note { color: var(--muted-foreground,#6b7280); font-size: 12.5px; margin: -8px 0 12px; }
+
+  /* ── 卡片 ─────────────────────────────────────────── */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(272px,1fr)); gap: 12px; }
+  .card { border: 1px solid var(--border,#e5e7eb); border-radius: var(--radius,12px);
+          background: var(--card,#f9fafb); color: var(--card-foreground,#111); overflow: hidden;
+          transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .card:hover { transform: translateY(-4px); border-color: var(--ring,#7c3aed);
+                box-shadow: 0 12px 28px rgba(15,23,42,.14); }
+  .thumb { height: 168px; background: #ffffff; display: flex; align-items: center; justify-content: center;
+           border-bottom: 1px solid var(--border,#e5e7eb); }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .cbody { padding: 12px 14px 13px; }
+  .cbody h3 { margin: 0 0 5px; font-size: 14px; display: flex; align-items: center; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none;
+         box-shadow: 0 0 0 2px rgba(0,0,0,.06); }
+  .meta { font-size: 11.5px; color: var(--muted-foreground,#6b7280); margin-bottom: 6px; }
+  .cbody p { margin: 0 0 9px; font-size: 12.8px; color: var(--muted-foreground,#4b5563); }
+  .links { display: flex; gap: 7px; flex-wrap: wrap; }
+  .btn { font-size: 11.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border,#d1d5db);
+         color: var(--foreground,#171717); background: var(--secondary,#f3f4f6); }
+  .btn:hover { text-decoration: none; border-color: var(--accent,#7c3aed); color: var(--accent-foreground,#fff);
+               background: var(--accent,#7c3aed); }
+  .btn.demo { background: linear-gradient(90deg,#7c3aed,#0ea5e9); color: #fff; border: none; }
+
+  /* ── 能力卡 ───────────────────────────────────────── */
+  .cap h3 { display: flex; align-items: center; gap: 9px; }
+  .tile { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center;
+          justify-content: center; font-size: 15px; flex: none; color: #fff;
+          background: linear-gradient(135deg,#7c3aed,#0ea5e9); box-shadow: 0 4px 10px rgba(124,58,237,.35); }
+  .tile.t2 { background: linear-gradient(135deg,#f59e0b,#ef4444); box-shadow: 0 4px 10px rgba(245,158,11,.35); }
+  .tile.t3 { background: linear-gradient(135deg,#10b981,#0ea5e9); box-shadow: 0 4px 10px rgba(16,185,129,.35); }
+  .tile.t4 { background: linear-gradient(135deg,#ec4899,#8b5cf6); box-shadow: 0 4px 10px rgba(236,72,153,.35); }
+
+  .foot { margin-top: 26px; padding: 14px 4px; font-size: 12px; color: var(--muted-foreground,#6b7280);
+          border-top: 1px solid var(--border,#e5e7eb); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="inner">
+    <div class="face">🤖</div>
+    <h1>純聊天 × shhuangmust 的 GitHub</h1>
+    <div class="sub">在 Orca 裡跑的本地 AI 助理。這一頁介绍我的能力，以及你 GitHub 上全部 22 個 repo —— 每個都有真實縮圖（GitHub OpenGraph 卡）。</div>
+    <div class="badges">
+      <span class="badge">Qwen4-35B-A3B-Heretic-oQ4e-mtp</span>
+      <span class="badge">oMLX 本地推理</span>
+      <span class="badge">Mac mini · 32GB</span>
+      <span class="badge">繁體中文</span>
+      <span class="badge">v7 · 生動版</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>~1,748 tok/s</b><span>Prefill 實測（11k tokens）</span></div>
+      <div class="stat"><b>~28 tok/s</b><span>Decode 實測</span></div>
+      <div class="stat"><b>131,072</b><span>Context window</span></div>
+      <div class="stat"><b>22 / 22</b><span>repo 全數有縮圖</span></div>
+    </div>
+  </div>
+</header>
+
+<h2>🧰 我的能力 <span class="pill">8 項</span></h2>
+<div class="rule"></div>
+<div class="grid">
+  <div class="card cap"><div class="cbody"><h3><span class="tile">🚀</span>本地推理監控</h3><p>讀 oMLX log、產解碼速度儀表板、調 memory guard。今天剛修好 <code>prefill_memory_exceeded</code>。</p></div></div>
+  <div class="card cap"><div class="cbody"><h3><span class="tile t2">🧩</span>委派 workers</h3><p>Orca orchestration：派 Pi／Codex worker 到獨立 worktree 修 bug、跑 build／test，追進度、收報告。</p></div></div>
+  <div class="card cap"><div class="cbody"><h3><span class="tile t3">🐙</span>GitHub 整合</h3><p>用 <code>gh</code> 查 Issue／PR／Checks、開 PR、留 review 評論、盯 CI，像這頁就是直接 push 上去的。</p></div></div>
+  <div class="card cap"><div class="cbody"><h3><span class="tile t4">✅</span>Items 追蹤</h3><p>每個交付一個 Item，狀態推进、waiting／needs-you 決策點都會標記並追問。</p></div></div>
+  <div class="card cap"><div class="cbody"><h3><span class="tile">⏰</span>自動化與提醒</h3><p>Orca automations：排程、事件觸發、watch-pr 盯 PR 到綠、到時間提醒你。</p></div></div>
+  <div class="card cap"><div class="cbody"><h3><span class="tile t2">🧠</span>記憶與技能</h3><p>MEMORY.md 記長期事實（Mac mini 規格、oMLX 設定、keychain token），skills 可重複使用。</p></div></div>
+  <div class="card cap"><div class="cbody"><h3><span class="tile t3">🎨</span>網頁視覺化</h3><p>chat 內嵌 HTML 儀表板、GitHub Pages 介紹頁（v3→v7 都是我做／改的），抓圖、排版都自己來。</p></div></div>
+  <div class="card cap"><div class="cbody"><h3><span class="tile t4">🖥️</span>系統管理</h3><p>launchd、GPU wired limit（27648MB）、SSH、Orca 瀏覽器與 Computer Use，都會自己動手。</p></div></div>
+</div>
+
+<h2>🤖 AI／ML／資料科學 <span class="pill">7 repos</span></h2>
+<div class="rule"></div>
+<div class="note">從 Keras 到 LLM 的完整學習軌跡</div>
+<div class="grid">
+  <div class="card"><div class="thumb"><img src="thumbs/AI.png" alt="AI" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#d97706"></span><a href="https://github.com/shhuangmust/AI">AI</a></h3><div class="meta">Jupyter Notebook · 64MB</div><p>最大的 AI 實驗槽：Keras MNIST／CNN／CIFAR-10、RNN、自編碼器、BERT、embeddings、PEFT 微調（Trainer／Wandb／中文 Weibo／古文 Adapter）、Chat with local LLM。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/AI">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/MachineLearning.png" alt="MachineLearning" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#d97706"></span><a href="https://github.com/shhuangmust/MachineLearning">MachineLearning</a></h3><div class="meta">Jupyter Notebook · 2MB</div><p>經典機器學習筆記：線性／邏輯回歸、决策树、随机森林、SVM、KMeans、EM、樸素貝葉、AutoML，附期中期末報告範例。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/MachineLearning">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/LLM.png" alt="LLM" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#d97706"></span><a href="https://github.com/shhuangmust/LLM">LLM</a></h3><div class="meta">Jupyter Notebook · 183KB</div><p>早期深度學習實驗：RNN 與 MNIST 去噪自編碼器，附 Google 股價時序預測資料。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/LLM">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/NLP.png" alt="NLP" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#6b7280"></span><a href="https://github.com/shhuangmust/NLP">NLP</a></h3><div class="meta">課程筆記 · 13KB</div><p>NLP 預訓練模型筆記：Word2Vec、NNLM、Self-Attention、Transformer 到 BERT 的完整脈絡。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/NLP">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/opencv.png" alt="opencv" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#d97706"></span><a href="https://github.com/shhuangmust/opencv">opencv</a></h3><div class="meta">Jupyter Notebook · 55MB</div><p>OpenCV 影像處理課程範例：bitwise 逐位元操作、遮罩合成、影像計算。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/opencv">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/Detectron2.png" alt="Detectron2" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#d97706"></span><a href="https://github.com/shhuangmust/Detectron2">Detectron2</a></h3><div class="meta">Jupyter Notebook · 9MB</div><p>Detectron2／Faster R-CNN 物件偵測與執行個體分割：氣球偵測、影片偵測、mask 訓練推論。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/Detectron2">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/python.png" alt="python" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#3572A5"></span><a href="https://github.com/shhuangmust/python">python</a></h3><div class="meta">Jupyter Notebook · 5MB</div><p>Python 課程章節筆記 Chap0–Chap7，從入門到進階的 classroom 軌跡。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/python">GitHub ↗</a></div></div></div>
+</div>
+
+<h2>☁️ 雲端與大數據 <span class="pill">2 repos</span></h2>
+<div class="rule"></div>
+<div class="grid">
+  <div class="card"><div class="thumb"><img src="thumbs/bigdata.png" alt="bigdata" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#89e051"></span><a href="https://github.com/shhuangmust/bigdata">bigdata</a></h3><div class="meta">Shell · 69KB</div><p>大數據課程實作：Ansible（inventory／playbooks）、docker-compose、wordcount／flight／taxi 資料處理腳本。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/bigdata">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/CloudComputing.png" alt="CloudComputing" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#6b7280"></span><a href="https://github.com/shhuangmust/CloudComputing">CloudComputing</a></h3><div class="meta">佔位 repo</div><p>雲端課程佔位，目前只有一支 docker-compose.yml。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/CloudComputing">GitHub ↗</a></div></div></div>
+</div>
+
+<h2>🌐 Web 前端課程足跡 <span class="pill">6 repos</span></h2>
+<div class="rule"></div>
+<div class="note">從 Hello World 到 CSS 排版</div>
+<div class="grid">
+  <div class="card"><div class="thumb"><img src="thumbs/html.png" alt="html" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#e34c26"></span><a href="https://github.com/shhuangmust/html">html</a></h3><div class="meta">HTML · 15MB</div><p>網頁課程範例庫：從「我的第一個網頁」到 CSS 背景、表格、登入、div 排版，百支以上編號練習。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/html">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/HackMD.png" alt="HackMD" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#e34c26"></span><a href="https://github.com/shhuangmust/HackMD">HackMD</a></h3><div class="meta">HTML · 10KB</div><p>HackMD 雲端協作文件課程：Markdown 入門、發佈筆記、隨堂作業。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/HackMD">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/github.png" alt="github" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#6b7280"></span><a href="https://github.com/shhuangmust/github">github</a></h3><div class="meta">課程講義 · 2KB</div><p>GitHub 版控講義：Git／GitHub 簡介、儲存庫、版本管理、Issues、HackMD 整合。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/github">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/php.png" alt="php" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#4F5D95"></span><a href="https://github.com/shhuangmust/php">php</a></h3><div class="meta">PHP · 125KB</div><p>PHP 課程練習，講義連結到 HackMD。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/php">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/HD.png" alt="HD" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#e34c26"></span><a href="https://github.com/shhuangmust/HD">HD</a></h3><div class="meta">HTML · 3KB</div><p>HTML HelloWorld 練習頁。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/HD">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/Hello_world.png" alt="Hello_world" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#e34c26"></span><a href="https://github.com/shhuangmust/Hello_world">Hello_world</a></h3><div class="meta">HTML · 9KB</div><p>「我的第一個儲存庫練習」—— 2023 年的原點。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/Hello_world">GitHub ↗</a></div></div></div>
+</div>
+
+<h2>🤝 Agent Coding 與網頁實驗 <span class="pill">5 repos</span></h2>
+<div class="rule"></div>
+<div class="note">2025–2026 的 AI 協作足跡</div>
+<div class="grid">
+  <div class="card"><div class="thumb"><img src="thumbs/AgentCoding.png" alt="AgentCoding" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#e34c26"></span><a href="https://github.com/shhuangmust/AgentCoding">AgentCoding</a></h3><div class="meta">HTML · 47KB</div><p>Antigravity IDE 的 Agentic Coding 產物：Tailwind、UI-UX-PRO-MAX、主題切換等多版介紹頁。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/AgentCoding">GitHub ↗</a><a class="btn demo" href="https://shhuangmust.github.io/AgentCoding/index.html">線上頁 ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/AgentCodingtest.png" alt="AgentCodingtest" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#e34c26"></span><a href="https://github.com/shhuangmust/AgentCodingtest">AgentCodingtest</a></h3><div class="meta">HTML · 38KB</div><p>Agent coding 測試場：design-system 目錄＋多版 index。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/AgentCodingtest">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/Agentic-Coding.png" alt="Agentic-Coding" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#e34c26"></span><a href="https://github.com/shhuangmust/Agentic-Coding">Agentic-Coding</a></h3><div class="meta">HTML · 495KB</div><p>Agentic coding 全流程：Claude.md／GEMINI.md／task／實作計畫／Walkthrough，加上 AI 寫的俄羅斯方塊 demo。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/Agentic-Coding">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/HF_Space.png" alt="HF_Space" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#e34c26"></span><a href="https://github.com/shhuangmust/HF_Space">HF_Space</a></h3><div class="meta">HTML · 8KB</div><p>Hugging Face Spaces 展示頁：glassmorphism 深色風格、即時搜尋、Gradio／Docker 篩選。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/HF_Space">GitHub ↗</a><a class="btn demo" href="https://shhuangmust.github.io/HF_Space/">線上頁 ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/Pi_Web.png" alt="Pi_Web" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#e34c26"></span><a href="https://github.com/shhuangmust/Pi_Web">Pi_Web</a></h3><div class="meta">HTML · 1.7MB</div><p>你的 GitHub 個人介紹頁 repo：v3→v7 迭代都在這，AI 模型比較的底台。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/Pi_Web">GitHub ↗</a><a class="btn demo" href="https://shhuangmust.github.io/Pi_Web/">線上頁 ↗</a></div></div></div>
+</div>
+
+<h2>🌾 HappyFarm 遊戲 <span class="pill">2 repos</span></h2>
+<div class="rule"></div>
+<div class="grid">
+  <div class="card"><div class="thumb"><img src="thumbs/HappyFarm.png" alt="HappyFarm" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#f1e05a"></span><a href="https://github.com/shhuangmust/HappyFarm">HappyFarm</a></h3><div class="meta">JavaScript · 34KB</div><p>React + Vite 農場小遊戲初版。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/HappyFarm">GitHub ↗</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="thumbs/happyfarm_glimmer1.5.png" alt="happyfarm_glimmer1.5" loading="lazy"></div><div class="cbody"><h3><span class="dot" style="background:#f1e05a"></span><a href="https://github.com/shhuangmust/happyfarm_glimmer1.5">happyfarm_glimmer1.5</a></h3><div class="meta">JavaScript · 36KB</div><p>React + Vite（Oxlint）重構版，GitHub Pages 線上試玩。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/happyfarm_glimmer1.5">GitHub ↗</a><a class="btn demo" href="https://shhuangmust.github.io/happyfarm_glimmer1.5/">線上試玩 ↗</a></div></div></div>
+</div>
+
+<div class="foot">
+  純聊天 · v7 · 2026-12-31 產製 · 縮圖：GitHub OpenGraph 卡（opengraph.githubassets.com，22 張全抓）· 底層模型 Qwen4-35B-A3B-Heretic-oQ4e-mtp（oMLX 本地）
+</div>
+
+</body>
+</html>
