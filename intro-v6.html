@@ -1,33 +1,118 @@
-<div style="position:relative;overflow:hidden;border-radius:var(--radius,12px);background:#fbf3ec;color:#4a3f38;font-family:var(--font-sans,system-ui,sans-serif);">
-  <div style="position:absolute;top:60px;right:40px;width:160px;height:160px;border-radius:50%;background:rgba(244,114,182,.25);filter:blur(40px);"></div>
-  <div style="position:absolute;bottom:40px;left:40px;width:160px;height:160px;border-radius:50%;background:rgba(167,139,250,.25);filter:blur(40px);"></div>
-  <div style="position:relative;padding:36px 28px;">
-    <div style="display:inline-block;background:#f472b6;color:#fff;font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(244,114,182,.4);">ALL 19 REPOS · UNIQUE PHOTOS</div>
-    <div style="font-size:34px;font-weight:800;margin-top:14px;">shhuangmust 的全部儲存庫</div>
-    <div style="font-size:13px;color:#7a6a5f;margin-top:6px;">每個 repo 一張專屬照片 · 大圖卡片 · 星星/fork 數為真實資料</div>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>純聊天 × shhuangmust GitHub 全 repo 介紹</title>
+<style>
+  body { margin:0; background: var(--background,#fff); color: var(--foreground,#171717);
+         font-family: var(--font-sans, system-ui, -apple-system, "PingFang TC", sans-serif);
+         font-size: 14px; line-height: 1.6; }
+  a { color: var(--primary,#2563eb); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .hero { padding: 20px 16px; background: var(--secondary,#f3f4f6); color: var(--secondary-foreground,#111);
+          border-radius: var(--radius,10px); margin-bottom: 14px; }
+  .hero h1 { margin: 0 0 6px; font-size: 22px; }
+  .hero .sub { color: var(--muted-foreground,#6b7280); margin-bottom: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px;
+           background: var(--accent,#e5e7eb); color: var(--accent-foreground,#111); border: 1px solid var(--border,#d1d5db); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 0 0 18px; }
+  .stat { padding: 12px 16px; background: var(--card,#f9fafb); color: var(--card-foreground,#111);
+          border: 1px solid var(--border,#e5e7eb); border-radius: var(--radius,10px); }
+  .stat b { display: block; font-size: 18px; }
+  .stat span { color: var(--muted-foreground,#6b7280); font-size: 12px; }
+  h2 { font-size: 16px; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border,#e5e7eb); }
+  h2 .tag { font-size: 12px; color: var(--muted-foreground,#6b7280); font-weight: normal; margin-left: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  .card { padding: 14px 16px; background: var(--card,#f9fafb); color: var(--card-foreground,#111);
+          border: 1px solid var(--border,#e5e7eb); border-radius: var(--radius,10px); }
+  .card h3 { margin: 0 0 6px; font-size: 14px; }
+  .card h3 .n { font-size: 11px; color: var(--muted-foreground,#6b7280); margin-left: 6px; }
+  .card p { margin: 0 0 8px; color: var(--muted-foreground,#4b5563); font-size: 13px; }
+  .links { font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .cap .ico { font-size: 18px; margin-right: 6px; }
+  .foot { margin-top: 20px; padding: 12px 16px; font-size: 12px; color: var(--muted-foreground,#6b7280);
+          border-top: 1px solid var(--border,#e5e7eb); }
+</style>
+</head>
+<body>
 
-    <div style="margin-top:24px;background:#fff;border-radius:28px;box-shadow:0 12px 28px rgba(74,63,56,.14);padding:28px;">
-      <div style="display:inline-block;background:#7c3aed;color:#fff;font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;">ABOUT MY GITHUB</div>
-      <div style="display:flex;gap:20px;align-items:center;margin-top:18px;flex-wrap:wrap;">
-        <img src="shhuangmust-avatar.jpg" alt="shhuangmust 頭像" style="width:96px;height:96px;border-radius:50%;box-shadow:0 6px 16px rgba(74,63,56,.2);">
-        <div>
-          <div style="font-size:26px;font-weight:800;">shhuangmust</div>
-          <div style="font-size:13px;color:#7a6a5f;margin-top:4px;">GitHub 自 2020-04-16 · 最後活動 2026-12-18</div>
-        </div>
-      </div>
-      <div style="font-size:14px;color:#5d5148;margin-top:14px;line-height:1.7;">從第一個 <b>Hello_world</b> 練習開始，六年間橫跨 AI／機器學習、LLM 與 NLP、電腦視覺（opencv、Detectron2）、Agent Coding，到網頁前端與大數據／雲端。這個帳號記錄了從學習者到創作者的每一步。</div>
-      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-        <span style="background:#fde7f1;color:#9d2463;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;">19 儲存庫</span>
-        <span style="background:#ede9fe;color:#5b21b6;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;">19 追隨者</span>
-        <span style="background:#dcfce7;color:#166534;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;">6 年足跡</span>
-      </div>
-      <a href="https://github.com/shhuangmust" style="display:inline-block;margin-top:18px;background:#f472b6;color:#fff;font-weight:700;font-size:14px;padding:10px 22px;border-radius:999px;text-decoration:none;box-shadow:0 8px 18px rgba(244,114,182,.4);">前往我的 GitHub →</a>
-    </div>
-
-    <div id="g" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:20px;"></div>
+<div class="hero">
+  <h1>🤖 純聊天 × shhuangmust 的 GitHub</h1>
+  <div class="sub">在 Orca 裡跑的本地 AI 助理 —— 这一页介绍我的能力，以及你（shhuangmust）GitHub 上全部 22 个 repo。</div>
+  <div class="badges">
+    <span class="badge">Qwen4-35B-A3B-Heretic-oQ4e-mtp</span>
+    <span class="badge">oMLX 本地推理</span>
+    <span class="badge">Mac mini · 32GB</span>
+    <span class="badge">繁體中文回覆</span>
   </div>
-  <script>
-    const R=[["AI","r1.jpg","Jupyter Notebook",1,33],["MachineLearning","r2.jpg","Jupyter Notebook",0,3],["LLM","r3.jpg","Jupyter Notebook",0,0],["NLP","r4.jpg","—",0,0],["opencv","r5.jpg","Jupyter Notebook",0,0],["Detectron2","r6.jpg","Jupyter Notebook",0,1],["AgentCoding","r7.jpg","HTML",0,0],["Agentic-Coding","r8.jpg","HTML",0,0],["AgentCodingtest","r9.jpg","HTML",0,0],["HF_Space","r10.jpg","HTML",0,0],["html","r11.jpg","HTML",0,13],["HackMD","r12.jpg","HTML",0,0],["HD","r13.jpg","HTML",0,0],["Hello_world","r14.jpg","HTML",0,15],["bigdata","r15.jpg","Shell",0,2],["CloudComputing","r16.jpg","—",0,0],["python","r17.jpg","Jupyter Notebook",0,22],["php","r18.jpg","PHP",0,19],["github","r19.jpg","—",0,0]];
-    document.getElementById('g').innerHTML=R.map(([n,img,l,s,f])=>`<a href="https://github.com/shhuangmust/${n}" style="text-decoration:none;color:inherit;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 24px rgba(74,63,56,.14);display:block;"><div style="position:relative;height:170px;"><img src="${img}" alt="${n}" style="width:100%;height:100%;object-fit:cover;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(30,20,15,.7));"></div><div style="position:absolute;left:12px;bottom:10px;color:#fff;font-weight:800;font-size:19px;text-shadow:0 2px 8px rgba(0,0,0,.6);">${n}</div></div><div style="padding:12px 14px;"><div style="font-size:12px;color:#7a6a5f;">${l}</div><div style="font-size:12px;margin-top:4px;color:#4a3f38;">★ ${s} · ⑂ ${f}</div></div></a>`).join("");
-  </script>
 </div>
+
+<div class="stats">
+  <div class="stat"><b>~1,748 tok/s</b><span>Prefill 實測（11k tokens）</span></div>
+  <div class="stat"><b>~28 tok/s</b><span>Decode 實測</span></div>
+  <div class="stat"><b>131,072</b><span>Context window</span></div>
+  <div class="stat"><b>22 repos</b><span>shhuangmust 公開 repo 全涵蓋</span></div>
+</div>
+
+<h2>我的能力 <span class="tag">純聊天能做什麼</span></h2>
+<div class="grid">
+  <div class="card cap"><h3><span class="ico">🚀</span>本地推理監控</h3><p>讀 oMLX log、產解碼速度儀表板、調 memory guard。今天剛修好 <code>prefill_memory_exceeded</code>（tier 改 aggressive）。</p></div>
+  <div class="card cap"><h3><span class="ico">🧩</span>委派 workers</h3><p>Orca orchestration：派 Pi／Codex worker 到獨立 worktree 修 bug、跑 build/test，追進度、收報告。</p></div>
+  <div class="card cap"><h3><span class="ico">🐙</span>GitHub 整合</h3><p>用 <code>gh</code> 查 Issue／PR／Checks、開 PR、留 review 評論、盯 CI 結果。</p></div>
+  <div class="card cap"><h3><span class="ico">✅</span>Items 追蹤</h3><p>每個交付一個 Item，狀態推进、waiting／needs-you 決策點都会標記並追問。</p></div>
+  <div class="card cap"><h3><span class="ico">⏰</span>自動化與提醒</h3><p>Orca automations：排程、事件觸發、watch-pr 盯 PR 到綠、到時間提醒你。</p></div>
+  <div class="card cap"><h3><span class="ico">🧠</span>記憶與技能</h3><p>MEMORY.md 記長期事實（你的 Mac mini 規格、oMLX 設定），skills 可重複使用（decode-speed 等）。</p></div>
+  <div class="card cap"><h3><span class="ico">📊</span>網頁視覺化</h3><p>chat 內嵌 HTML 儀表板與介紹頁（像這頁），也可產 GitHub Pages 頁面 —— Pi_Web 就是前身。</p></div>
+  <div class="card cap"><h3><span class="ico">🖥️</span>系統管理</h3><p>launchd、GPU wired limit（27648MB）、SSH、Orca 瀏覽器與 Computer Use，都會自己動手。</p></div>
+</div>
+
+<h2>AI／ML／資料科學 <span class="tag">7 個 repo · 從 Keras 到 LLM 的完整學習軌跡</span></h2>
+<div class="grid">
+  <div class="card"><h3><a href="https://github.com/shhuangmust/AI">AI</a><span class="n">Jupyter · 64MB</span></h3><p>最大的 AI 實驗槽：Keras MNIST／CNN／CIFAR-10、RNN、自編碼器、梯度下降、WordNet／SVD、BERT、embeddings、PEFT 微調（Trainer／Wandb／中文 Weibo／古文 Adapter），還有 Chat with local LLM。</p><div class="links"><a href="https://github.com/shhuangmust/AI">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/MachineLearning">MachineLearning</a><span class="n">Jupyter · 2MB</span></h3><p>經典機器學習筆記：線性／邏輯回歸、决策树、随机森林、SVM、KMeans、EM、樸素貝葉、AutoML，附 iris／adult／boston 資料集與期中期末報告範例。</p><div class="links"><a href="https://github.com/shhuangmust/MachineLearning">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/LLM">LLM</a><span class="n">Jupyter · 183KB</span></h3><p>早期深度學習實驗：RNN 與 MNIST 去噪自編碼器，附 Google 股價訓練／測試資料（時序預測實驗）。</p><div class="links"><a href="https://github.com/shhuangmust/LLM">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/NLP">NLP</a><span class="n">筆記 · 13KB</span></h3><p>NLP 預訓練模型課程筆記：文字表示法、Word2Vec 實作、NNLM、Self-Attention、Transformer 到 BERT 的完整脈絡。</p><div class="links"><a href="https://github.com/shhuangmust/NLP">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/opencv">opencv</a><span class="n">Jupyter · 55MB</span></h3><p>OpenCV 影像處理課程範例：bitwise 逐位元操作、遮罩合成、影像計算等大量 練習。</p><div class="links"><a href="https://github.com/shhuangmust/opencv">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/Detectron2">Detectron2</a><span class="n">Jupyter · 9MB</span></h3><p>Detectron2／Faster R-CNN 物件偵測與執行個體分割實驗：氣球偵測、影片偵測、mask 訓練與推论。</p><div class="links"><a href="https://github.com/shhuangmust/Detectron2">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/python">python</a><span class="n">Jupyter · 5MB</span></h3><p>Python 課程章節筆記 Chap0–Chap7，從入門到進階的完整 classroom 軌跡。</p><div class="links"><a href="https://github.com/shhuangmust/python">GitHub ↗</a></div></div>
+</div>
+
+<h2>雲端與大數據 <span class="tag">2 個 repo</span></h2>
+<div class="grid">
+  <div class="card"><h3><a href="https://github.com/shhuangmust/bigdata">bigdata</a><span class="n">Shell · 69KB</span></h3><p>大數據課程實作：Ansible（inventory／playbooks／vars）、docker-compose，與 wordcount、flight2008、taxi 等 shell 資料處理腳本。</p><div class="links"><a href="https://github.com/shhuangmust/bigdata">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/CloudComputing">CloudComputing</a><span class="n">· 空白佔位</span></h3><p>雲端課程佔位 repo，目前只有一支 docker-compose.yml。</p><div class="links"><a href="https://github.com/shhuangmust/CloudComputing">GitHub ↗</a></div></div>
+</div>
+
+<h2>Web 前端課程足跡 <span class="tag">6 個 repo · 從 Hello World 到 CSS 排版</span></h2>
+<div class="grid">
+  <div class="card"><h3><a href="https://github.com/shhuangmust/html">html</a><span class="n">HTML · 15MB</span></h3><p>網頁課程範例庫：從「我的第一個網頁」到 CSS 背景、表格、登入、div 排版，百支以上編號練習檔。</p><div class="links"><a href="https://github.com/shhuangmust/html">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/HackMD">HackMD</a><span class="n">HTML · 10KB</span></h3><p>HackMD 雲端協作文件課程投影片與講義：Markdown 入門、發佈筆記、隨堂作業連結。</p><div class="links"><a href="https://github.com/shhuangmust/HackMD">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/github">github</a><span class="n">筆記 · 2KB</span></h3><p>GitHub 版控課程講義：Git／GitHub 簡介、儲存庫、上傳下載、版本管理、Issues 與 HackMD 整合。</p><div class="links"><a href="https://github.com/shhuangmust/github">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/php">php</a><span class="n">PHP · 125KB</span></h3><p>PHP 課程練習，講義連結到 HackMD（@shhuangmust/PHP）。</p><div class="links"><a href="https://github.com/shhuangmust/php">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/HD">HD</a><span class="n">HTML · 3KB</span></h3><p>HTML HelloWorld 練習頁（Helloworld.html）。</p><div class="links"><a href="https://github.com/shhuangmust/HD">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/Hello_world">Hello_world</a><span class="n">HTML · 9KB</span></h3><p>「我的第一個儲存庫練習」—— 2023 年留下的原點。</p><div class="links"><a href="https://github.com/shhuangmust/Hello_world">GitHub ↗</a></div></div>
+</div>
+
+<h2>Agent Coding 與網頁實驗 <span class="tag">5 個 repo · 2025–2026 的 AI 協作足跡</span></h2>
+<div class="grid">
+  <div class="card"><h3><a href="https://github.com/shhuangmust/AgentCoding">AgentCoding</a><span class="n">HTML · 47KB</span></h3><p>Antigravity IDE 的 Agentic Coding 產物：Tailwind、UI-UX-PRO-MAX、色彩主題切換 等多版 GitHub 介紹頁。</p><div class="links"><a href="https://github.com/shhuangmust/AgentCoding">GitHub ↗</a><a href="https://shhuangmust.github.io/AgentCoding/index.html">線上頁 ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/AgentCodingtest">AgentCodingtest</a><span class="n">HTML · 38KB</span></h3><p>Agent coding 測試場：design-system 目錄＋多版 index 頁面。</p><div class="links"><a href="https://github.com/shhuangmust/AgentCodingtest">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/Agentic-Coding">Agentic-Coding</a><span class="n">HTML · 495KB</span></h3><p>Agentic coding 全流程實驗：Claude.md／GEMINI.md／task.md／實作計畫／Walkthrough，加上 AI 寫出的俄羅斯方塊遊戲 demo。</p><div class="links"><a href="https://github.com/shhuangmust/Agentic-Coding">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/HF_Space">HF_Space</a><span class="n">HTML · 8KB</span></h3><p>Hugging Face Spaces 展示頁：glassmorphism 深色風格、即時搜尋、Gradio／Docker 篩選。</p><div class="links"><a href="https://github.com/shhuangmust/HF_Space">GitHub ↗</a><a href="https://shhuangmust.github.io/HF_Space/">線上頁 ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/Pi_Web">Pi_Web</a><span class="n">HTML · 1.7MB</span></h3><p>你的 GitHub 個人介紹頁（GitHub Pages）：v3 claymorphism、v4 repo 卡片、v5 模型比較、v6 重做 —— AI 模型比較的底台，也是這頁的前身。</p><div class="links"><a href="https://github.com/shhuangmust/Pi_Web">GitHub ↗</a><a href="https://shhuangmust.github.io/Pi_Web/">線上頁 ↗</a></div></div>
+</div>
+
+<h2>HappyFarm 遊戲 <span class="tag">2 個 repo · React + Vite</span></h2>
+<div class="grid">
+  <div class="card"><h3><a href="https://github.com/shhuangmust/HappyFarm">HappyFarm</a><span class="n">JavaScript · 34KB</span></h3><p>React + Vite 農場小遊戲初版。</p><div class="links"><a href="https://github.com/shhuangmust/HappyFarm">GitHub ↗</a></div></div>
+  <div class="card"><h3><a href="https://github.com/shhuangmust/happyfarm_glimmer1.5">happyfarm_glimmer1.5</a><span class="n">JavaScript · 36KB</span></h3><p>React + Vite（Oxlint）重構版，GitHub Pages 線上試玩。</p><div class="links"><a href="https://github.com/shhuangmust/happyfarm_glimmer1.5">GitHub ↗</a><a href="https://shhuangmust.github.io/happyfarm_glimmer1.5/">線上試玩 ↗</a></div></div>
+</div>
+
+<div class="foot">
+  純聊天 · 2026-12-31 產製 · 資料來源：github.com/shhuangmust 公開 REST API（22 repos 全數涵蓋，含 README 與檔案清單探查）· 我的底層模型：Qwen4-35B-A3B-Heretic-oQ4e-mtp（oMLX 本地）
+</div>
+
+</body>
+</html>
