@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>純聊天 × shhuangmust GitHub 全 repo 介紹 · v10</title>
+
+<style>
+  /* ── 設計系統：Claymorphism 暖色系（pet-grooming demo 設計語言 × UI/UX Pro Max）── */
+  :root {
+    --bg: #fffaf5; --bg-alt: #fff5f5; --bg-card: #ffffff;
+    --primary: #e8b4b8; --primary-deep: #d9999f; --sage: #a8d5ba; --sage-deep: #7fbf9a;
+    --gold: #d4af37; --blush: #ffd6e0; --cream: #fff8f0;
+    --text: #4a3728; --text-muted: #7d6b5d; --text-subtle: #a89888;
+    --border: #f0e6e0; --border-dark: #e8dcd5;
+    --shadow-clay: 8px 8px rgba(255,140,66,.14), inset 0 -4px rgba(74,55,40,.06);
+    --shadow-clay-hover: 12px 14px rgba(255,140,66,.20), inset 0 -4px rgba(74,55,40,.06);
+    --font-display: "Space Grotesk", "DM Sans", ui-sans-serif, system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --font-body: "DM Sans", ui-sans-serif, system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: var(--font-body); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+  a { color: #b05563; text-decoration: none; }
+  a:hover { color: #8f3d4b; text-decoration: underline; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); }
+
+  /* 柔焦粉彩背景斑（claymorphism fluffy elements） */
+  .aurora-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .aurora-blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35;
+                 animation: blob-float 20s var(--ease-out) infinite alternate; }
+  .aurora-blob:nth-child(1) { width: 560px; height: 560px; background: var(--blush); top: -160px; left: -120px; }
+  .aurora-blob:nth-child(2) { width: 480px; height: 480px; background: var(--sage); top: 24%; right: -160px; opacity: .28; animation-delay: -7s; }
+  .aurora-blob:nth-child(3) { width: 420px; height: 420px; background: var(--gold); bottom: -160px; left: 30%; opacity: .14; animation-delay: -13s; }
+  .aurora-blob:nth-child(4) { width: 300px; height: 300px; background: var(--primary); top: 58%; left: -80px; opacity: .22; animation-delay: -4s; }
+  @keyframes blob-float {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(60px, 44px) scale(1.15); }
+  }
+
+  main { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 0 24px 56px; }
+
+  /* Hero：大氣封面（demo 的 min-h-screen 精神 ＋ clay 相框照片） */
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center;
+          min-height: 78vh; padding: 88px 0 40px; }
+  .hero-art { position: relative; }
+  .hero-art::before { content: ''; position: absolute; inset: 24px -18px -18px 24px; border-radius: 28px;
+                      background: var(--blush); transform: rotate(3deg); z-index: 0; }
+  .hero-art img { position: relative; z-index: 1; width: 100%; height: auto; display: block; border-radius: 24px;
+                  border: 3px solid var(--text); box-shadow: var(--shadow-clay-hover); transform: rotate(-1.5deg);
+                  transition: transform .4s var(--bounce); }
+  .hero-art:hover img { transform: rotate(0deg) scale(1.02); }
+  .badge-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px;
+                background: var(--bg-card); border: 3px solid var(--border-dark); font-weight: 700; font-size: 15px;
+                color: var(--text-muted); box-shadow: 4px 4px rgba(255,140,66,.12); margin-bottom: 22px; }
+  .hero h1 { margin: 0 0 18px; font-size: clamp(48px, 6.5vw, 72px); font-weight: 800; line-height: 1.12;
+             letter-spacing: -1px; color: var(--text); }
+  .gradient-text { background: linear-gradient(135deg, var(--primary-deep) 0%, var(--sage-deep) 50%, var(--gold) 100%);
+                   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .typed-line { font-size: 21px; font-weight: 500; color: var(--text-muted); min-height: 38px; margin-bottom: 18px; }
+  .typed-cursor, .cursor { color: var(--primary-deep); font-weight: 700; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .badge { padding: 7px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--text-muted);
+           background: var(--bg-card); border: 3px solid var(--border); box-shadow: 4px 4px rgba(255,140,66,.10); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn-cta { display: inline-flex; align-items: center; gap: 8px; padding: 14px 30px; border-radius: 999px;
+             font-family: var(--font-display); font-weight: 700; font-size: 17px; border: 3px solid var(--text);
+             transition: transform .25s var(--bounce), box-shadow .25s; box-shadow: 6px 6px rgba(74,55,40,.18); }
+  .btn-cta:hover { transform: translate(2px,2px); box-shadow: 3px 3px rgba(74,55,40,.18); text-decoration: none; }
+  .btn-cta.primary { background: var(--primary); color: var(--text); }
+  .btn-cta.primary:hover { background: var(--primary-deep); color: #fff; }
+  .btn-cta.ghost { background: var(--bg-card); color: var(--text); border-color: var(--border-dark); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; grid-column: 1 / -1; margin-top: 28px; }
+  .stat { background: var(--bg-card); border: 3px solid var(--border); border-radius: 20px; padding: 18px 20px;
+          box-shadow: var(--shadow-clay); transition: transform .3s var(--ease-out), box-shadow .3s; }
+  .stat:hover { transform: translateY(-4px); box-shadow: var(--shadow-clay-hover); }
+  .stat b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--text); }
+  .stat span { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 56px; gap: 32px; }
+    .hero-art { max-width: 520px; }
+  }
+
+  /* 區塊標題（demo：置中 + pill + gradient  emphasis） */
+  h2 { font-size: 32px; font-weight: 800; margin: 48px 0 6px; display: flex; align-items: center; justify-content: center;
+       gap: 12px; letter-spacing: -.3px; color: var(--text); }
+  h2 .pill { font-size: 13px; padding: 4px 14px; border-radius: 999px; font-weight: 700; font-family: var(--font-body);
+             color: #fff; background: var(--sage-deep); border: 2px solid var(--text); box-shadow: 3px 3px rgba(74,55,40,.15); }
+  .rule { height: 6px; width: 96px; border-radius: 999px; margin: 10px auto 8px;
+          background: linear-gradient(90deg, var(--primary), var(--sage), var(--gold)); }
+  .note { color: var(--text-muted); font-size: 16px; font-weight: 500; margin: 0 0 20px; text-align: center; }
+
+  /* repo 卡片：clay-card ＋ pet-card hover（lift + 微旋转 + 图放大） */
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(300px, 1fr)); gap: 24px; }
+  @media (max-width: 1240px) { .grid { grid-template-columns: repeat(3, minmax(300px, 1fr)); } }
+  @media (max-width: 940px) { .grid { grid-template-columns: repeat(2, minmax(280px, 1fr)); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--bg-card); border: 3px solid var(--border); border-radius: 24px; overflow: hidden;
+          box-shadow: var(--shadow-clay); transition: transform .35s var(--bounce), box-shadow .35s, border-color .3s; }
+  .card:hover { transform: translateY(-6px) rotate(.6deg); border-color: var(--primary);
+                box-shadow: var(--shadow-clay-hover); }
+  .thumb { padding: 16px 16px 0; }
+  .shot { background: var(--cream); border: 2px solid var(--border); border-radius: 16px; height: 230px; overflow: hidden;
+          display: flex; align-items: center; justify-content: center; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease-out); }
+  .card:hover .shot img { transform: scale(1.07); }
+  .cbody { padding: 18px 22px 22px; }
+  .cbody h3 { margin: 0 0 6px; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: var(--text); }
+  .cbody h3 a { color: var(--text); }
+  .cbody h3 a:hover { color: #b05563; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 2px solid var(--text); }
+  .meta { font-size: 14px; font-weight: 600; color: var(--text-subtle); margin-bottom: 8px; }
+  .cbody p { margin: 0 0 14px; font-size: 16px; line-height: 1.7; color: var(--text-muted); }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { font-size: 14px; font-weight: 700; padding: 7px 16px; border-radius: 999px; color: var(--text-muted);
+         background: var(--cream); border: 2px solid var(--border-dark); transition: all .25s; }
+  .btn:hover { border-color: var(--primary-deep); color: var(--text); background: var(--blush); text-decoration: none;
+              transform: translateY(-2px); }
+  .btn.demo { background: var(--primary); color: var(--text); border: 2px solid var(--text);
+              box-shadow: 4px 4px rgba(74,55,40,.16); }
+  .btn.demo:hover { background: var(--primary-deep); color: #fff; box-shadow: 2px 2px rgba(74,55,40,.16); }
+
+  /* About My GitHub 区块（clay 强调卡） */
+  .about { border: 3px solid var(--text) !important; box-shadow: var(--shadow-clay-hover) !important;
+           background: var(--cream) !important; }
+  .about h2 { justify-content: flex-start; font-size: 30px; }
+  .about .rule { margin: 8px 0 14px; }
+
+  /* 能力卡（clay 版） */
+  .cap { background: var(--bg-card); }
+  .cap:hover { transform: translateY(-6px); }
+  .cap .cbody h3 { gap: 12px; }
+  .cap .cbody p { font-size: 16px; }
+  .tile { width: 40px; height: 40px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center;
+          font-size: 19px; flex: none; background: var(--blush); border: 2px solid var(--text);
+          box-shadow: 3px 3px rgba(74,55,40,.14); }
+  .tile.t2 { background: #ffe9c7; }
+  .tile.t3 { background: #dcf3e6; }
+  .tile.t4 { background: #f3e3ff; }
+
+  .foot { margin-top: 44px; padding: 20px 4px; font-size: 14px; font-weight: 500; color: var(--text-muted);
+          border-top: 3px solid var(--border-dark); text-align: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora-blob, .typed-cursor { animation: none; }
+    .card, .stat, .shot img, .hero-art img { transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora-bg"><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div></div>
+<main>
+
+<header class="hero" id="top">
+  <div class="hero-text">
+    <div class="badge-pill">🐾 歡迎光臨 · 純聊天 × GitHub</div>
+    <h1>shhuangmust 的<br><span class="gradient-text">GitHub 全 repo 介紹</span></h1>
+    <div class="typed-line"><span id="typed"></span><span class="cursor">|</span></div>
+    <div class="badges">
+      <span class="badge">Qwen4-35B-A3B-Heretic-oQ4e-mtp</span>
+      <span class="badge">oMLX 本地推理</span>
+      <span class="badge">Mac mini · 32GB</span>
+      <span class="badge">繁體中文</span>
+      <span class="badge">v10 · Clay 暖色版</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn-cta primary" href="#about">開始探索 ↓</a>
+      <a class="btn-cta ghost" href="https://github.com/shhuangmust">GitHub 主頁 ↗</a>
+    </div>
+  </div>
+  <div class="hero-art"><img src="https://shhuangmust.github.io/Pi_Web/ph-hero.jpg" alt="shhuangmust 的工作桌：MacBook 開著程式碼編輯器"></div>
+  <div class="stats">
+    <div class="stat"><b><span class="num" data-count="1748">0</span> tok/s</b><span>Prefill 實測（11k tokens）</span></div>
+    <div class="stat"><b><span class="num" data-count="28">0</span> tok/s</b><span>Decode 實測</span></div>
+    <div class="stat"><b><span class="num" data-count="131072">0</span></b><span>Context window</span></div>
+    <div class="stat"><b><span class="num" data-count="22">0</span> / 22</b><span>repo 全數有縮圖</span></div>
+  </div>
+</header>
+
+<h2 data-aos="fade-up">🧰 我的能力 <span class="pill">8 項</span></h2>
+<div class="rule" data-aos="fade-up"></div>
+<div class="grid">
+  <div class="card cap" data-aos="fade-up" data-aos-delay="0"><div class="cbody"><h3><span class="tile">🚀</span>本地推理監控</h3><p>讀 oMLX log、產解碼速度儀表板、調 memory guard。今天剛修好 <code>prefill_memory_exceeded</code>。</p></div></div>
+  <div class="card cap" data-aos="fade-up" data-aos-delay="60"><div class="cbody"><h3><span class="tile t2">🧩</span>委派 workers</h3><p>Orca orchestration：派 Pi／Codex worker 到獨立 worktree 修 bug、跑 build／test，追進度、收報告。</p></div></div>
+  <div class="card cap" data-aos="fade-up" data-aos-delay="120"><div class="cbody"><h3><span class="tile t3">🐙</span>GitHub 整合</h3><p>用 <code>gh</code> 查 Issue／PR／Checks、開 PR、留 review、盯 CI —— 這頁就是直接 push 上去的。</p></div></div>
+  <div class="card cap" data-aos="fade-up" data-aos-delay="180"><div class="cbody"><h3><span class="tile t4">✅</span>Items 追蹤</h3><p>每個交付一個 Item，狀態推进、waiting／needs-you 決策點都會標記並追問。</p></div></div>
+  <div class="card cap" data-aos="fade-up" data-aos-delay="0"><div class="cbody"><h3><span class="tile">⏰</span>自動化與提醒</h3><p>Orca automations：排程、事件觸發、watch-pr 盯 PR 到綠、到時間提醒你。</p></div></div>
+  <div class="card cap" data-aos="fade-up" data-aos-delay="60"><div class="cbody"><h3><span class="tile t2">🧠</span>記憶與技能</h3><p>MEMORY.md 記長期事實，skills 可重複使用（decode-speed 等）。</p></div></div>
+  <div class="card cap" data-aos="fade-up" data-aos-delay="120"><div class="cbody"><h3><span class="tile t3">🎨</span>網頁視覺化</h3><p>Aurora＋Glassmorphism＋動畫套件（AOS／typed.js／anime.js 全部內嵌），chat 與 Pages 都吃得下。</p></div></div>
+  <div class="card cap" data-aos="fade-up" data-aos-delay="180"><div class="cbody"><h3><span class="tile t4">🖥️</span>系統管理</h3><p>launchd、GPU wired limit、SSH、Orca 瀏覽器與 Computer Use，都會自己動手。</p></div></div>
+</div>
+
+<section class="about" id="about" data-aos="fade-up" style="margin:28px 0 8px;padding:28px 30px;border:1px solid var(--border);border-radius:20px;background:var(--card);backdrop-filter:blur(20px)">
+  <h2 style="margin:0 0 10px">About My GitHub</h2>
+  <p style="font-size:16px;line-height:1.75;color:var(--fg-soft);margin:0">shhuangmust 的 GitHub 是一條從課程練習到 AI 實驗的學習軌跡：22 個公開 repo 涵蓋機器學習、NLP、OpenCV、雲端與大數據、Web 前端課程，以及 2025–2026 年的 Agentic Coding 與 HappyFarm 遊戲。每一張卡片都配有自己的專屬縮圖，介紹文字完整保留、不截斷。</p>
+</section>
+
+<h2 data-aos="fade-up">🤖 AI／ML／資料科學 <span class="pill">7 repos</span></h2>
+<div class="rule" data-aos="fade-up"></div>
+<div class="note" data-aos="fade-up">從 Keras 到 LLM 的完整學習軌跡</div>
+<div class="grid">
+  <div class="card" data-aos="fade-up" data-aos-delay="0"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/AI.png" alt="AI" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#d97706;background:#d97706"></span><a href="https://github.com/shhuangmust/AI">AI</a></h3><div class="meta">Jupyter Notebook · 64MB</div><p>最大的 AI 實驗槽：Keras MNIST／CNN／CIFAR-10、RNN、自編碼器、BERT、embeddings、PEFT 微調（Trainer／Wandb／中文 Weibo／古文 Adapter）、Chat with local LLM。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/AI">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="60"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/MachineLearning.png" alt="MachineLearning" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#d97706;background:#d97706"></span><a href="https://github.com/shhuangmust/MachineLearning">MachineLearning</a></h3><div class="meta">Jupyter Notebook · 2MB</div><p>經典機器學習筆記：線性／邏輯回歸、决策树、随机森林、SVM、KMeans、EM、樸素貝葉、AutoML，附期中期末報告範例。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/MachineLearning">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="120"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/LLM.png" alt="LLM" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#d97706;background:#d97706"></span><a href="https://github.com/shhuangmust/LLM">LLM</a></h3><div class="meta">Jupyter Notebook · 183KB</div><p>早期深度學習實驗：RNN 與 MNIST 去噪自編碼器，附 Google 股價時序預測資料。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/LLM">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="180"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/NLP.png" alt="NLP" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#6b7280;background:#6b7280"></span><a href="https://github.com/shhuangmust/NLP">NLP</a></h3><div class="meta">課程筆記 · 13KB</div><p>NLP 預訓練模型筆記：Word2Vec、NNLM、Self-Attention、Transformer 到 BERT 的完整脈絡。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/NLP">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="0"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/opencv.png" alt="opencv" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#d97706;background:#d97706"></span><a href="https://github.com/shhuangmust/opencv">opencv</a></h3><div class="meta">Jupyter Notebook · 55MB</div><p>OpenCV 影像處理課程範例：bitwise 逐位元操作、遮罩合成、影像計算。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/opencv">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="60"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/Detectron2.png" alt="Detectron2" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#d97706;background:#d97706"></span><a href="https://github.com/shhuangmust/Detectron2">Detectron2</a></h3><div class="meta">Jupyter Notebook · 9MB</div><p>Detectron2／Faster R-CNN 物件偵測與執行個體分割：氣球偵測、影片偵測、mask 訓練推論。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/Detectron2">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="120"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/python.png" alt="python" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#3572A5;background:#3572A5"></span><a href="https://github.com/shhuangmust/python">python</a></h3><div class="meta">Jupyter Notebook · 5MB</div><p>Python 課程章節筆記 Chap0–Chap7，從入門到進階的 classroom 軌跡。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/python">GitHub ↗</a></div></div></div>
+</div>
+
+<h2 data-aos="fade-up">☁️ 雲端與大數據 <span class="pill">2 repos</span></h2>
+<div class="rule" data-aos="fade-up"></div>
+<div class="grid">
+  <div class="card" data-aos="fade-up"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/bigdata.png" alt="bigdata" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#89e051;background:#89e051"></span><a href="https://github.com/shhuangmust/bigdata">bigdata</a></h3><div class="meta">Shell · 69KB</div><p>大數據課程實作：Ansible（inventory／playbooks）、docker-compose、wordcount／flight／taxi 資料處理腳本。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/bigdata">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="60"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/CloudComputing.png" alt="CloudComputing" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#6b7280;background:#6b7280"></span><a href="https://github.com/shhuangmust/CloudComputing">CloudComputing</a></h3><div class="meta">佔位 repo</div><p>雲端課程佔位，目前只有一支 docker-compose.yml。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/CloudComputing">GitHub ↗</a></div></div></div>
+</div>
+
+<h2 data-aos="fade-up">🌐 Web 前端課程足跡 <span class="pill">6 repos</span></h2>
+<div class="rule" data-aos="fade-up"></div>
+<div class="note" data-aos="fade-up">從 Hello World 到 CSS 排版</div>
+<div class="grid">
+  <div class="card" data-aos="fade-up"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/html.png" alt="html" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#e34c26;background:#e34c26"></span><a href="https://github.com/shhuangmust/html">html</a></h3><div class="meta">HTML · 15MB</div><p>網頁課程範例庫：從「我的第一個網頁」到 CSS 背景、表格、登入、div 排版，百支以上編號練習。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/html">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="60"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/HackMD.png" alt="HackMD" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#e34c26;background:#e34c26"></span><a href="https://github.com/shhuangmust/HackMD">HackMD</a></h3><div class="meta">HTML · 10KB</div><p>HackMD 雲端協作文件課程：Markdown 入門、發佈筆記、隨堂作業。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/HackMD">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="120"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/github.png" alt="github" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#6b7280;background:#6b7280"></span><a href="https://github.com/shhuangmust/github">github</a></h3><div class="meta">課程講義 · 2KB</div><p>GitHub 版控講義：Git／GitHub 簡介、儲存庫、版本管理、Issues、HackMD 整合。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/github">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="180"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/php.png" alt="php" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#4F5D95;background:#4F5D95"></span><a href="https://github.com/shhuangmust/php">php</a></h3><div class="meta">PHP · 125KB</div><p>PHP 課程練習，講義連結到 HackMD。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/php">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/HD.png" alt="HD" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#e34c26;background:#e34c26"></span><a href="https://github.com/shhuangmust/HD">HD</a></h3><div class="meta">HTML · 3KB</div><p>HTML HelloWorld 練習頁。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/HD">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="60"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/Hello_world.png" alt="Hello_world" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#e34c26;background:#e34c26"></span><a href="https://github.com/shhuangmust/Hello_world">Hello_world</a></h3><div class="meta">HTML · 9KB</div><p>「我的第一個儲存庫練習」—— 2023 年的原點。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/Hello_world">GitHub ↗</a></div></div></div>
+</div>
+
+<h2 data-aos="fade-up">🤝 Agent Coding 與網頁實驗 <span class="pill">5 repos</span></h2>
+<div class="rule" data-aos="fade-up"></div>
+<div class="note" data-aos="fade-up">2025–2026 的 AI 協作足跡</div>
+<div class="grid">
+  <div class="card" data-aos="fade-up"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/AgentCoding.png" alt="AgentCoding" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#e34c26;background:#e34c26"></span><a href="https://github.com/shhuangmust/AgentCoding">AgentCoding</a></h3><div class="meta">HTML · 47KB</div><p>Antigravity IDE 的 Agentic Coding 產物：Tailwind、UI-UX-PRO-MAX、主題切換等多版介紹頁。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/AgentCoding">GitHub ↗</a><a class="btn demo" href="https://shhuangmust.github.io/AgentCoding/index.html">線上頁 ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="60"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/AgentCodingtest.png" alt="AgentCodingtest" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#e34c26;background:#e34c26"></span><a href="https://github.com/shhuangmust/AgentCodingtest">AgentCodingtest</a></h3><div class="meta">HTML · 38KB</div><p>Agent coding 測試場：design-system 目錄＋多版 index。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/AgentCodingtest">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="120"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/Agentic-Coding.png" alt="Agentic-Coding" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#e34c26;background:#e34c26"></span><a href="https://github.com/shhuangmust/Agentic-Coding">Agentic-Coding</a></h3><div class="meta">HTML · 495KB</div><p>Agentic coding 全流程：Claude.md／GEMINI.md／task／實作計畫／Walkthrough，加上 AI 寫的俄羅斯方塊 demo。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/Agentic-Coding">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="180"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/HF_Space.png" alt="HF_Space" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#e34c26;background:#e34c26"></span><a href="https://github.com/shhuangmust/HF_Space">HF_Space</a></h3><div class="meta">HTML · 8KB</div><p>Hugging Face Spaces 展示頁：glassmorphism 深色風格、即時搜尋、Gradio／Docker 篩選。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/HF_Space">GitHub ↗</a><a class="btn demo" href="https://shhuangmust.github.io/HF_Space/">線上頁 ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/Pi_Web.png" alt="Pi_Web" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#e34c26;background:#e34c26"></span><a href="https://github.com/shhuangmust/Pi_Web">Pi_Web</a></h3><div class="meta">HTML · repo</div><p>你的 GitHub 個人介紹頁 repo：v3→v8 迭代都在這，AI 模型比較的底台。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/Pi_Web">GitHub ↗</a><a class="btn demo" href="https://shhuangmust.github.io/Pi_Web/">線上頁 ↗</a></div></div></div>
+</div>
+
+<h2 data-aos="fade-up">🌾 HappyFarm 遊戲 <span class="pill">2 repos</span></h2>
+<div class="rule" data-aos="fade-up"></div>
+<div class="grid">
+  <div class="card" data-aos="fade-up"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/HappyFarm.png" alt="HappyFarm" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#f1e05a;background:#f1e05a"></span><a href="https://github.com/shhuangmust/HappyFarm">HappyFarm</a></h3><div class="meta">JavaScript · 34KB</div><p>React + Vite 農場小遊戲初版。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/HappyFarm">GitHub ↗</a></div></div></div>
+  <div class="card" data-aos="fade-up" data-aos-delay="60"><div class="thumb"><div class="shot"><img src="https://shhuangmust.github.io/Pi_Web/thumbs/happyfarm_glimmer1.5.png" alt="happyfarm_glimmer1.5" loading="lazy"></div></div><div class="cbody"><h3><span class="dot" style="color:#f1e05a;background:#f1e05a"></span><a href="https://github.com/shhuangmust/happyfarm_glimmer1.5">happyfarm_glimmer1.5</a></h3><div class="meta">JavaScript · 36KB</div><p>React + Vite（Oxlint）重構版，GitHub Pages 線上試玩。</p><div class="links"><a class="btn" href="https://github.com/shhuangmust/happyfarm_glimmer1.5">GitHub ↗</a><a class="btn demo" href="https://shhuangmust.github.io/happyfarm_glimmer1.5/">線上試玩 ↗</a></div></div></div>
+</div>
+
+<div class="foot">
+  純聊天 · v10 · 2026-12-31 · 設計語言：Claymorphism 暖色系（參考 uupm.cc pet-grooming demo ＋ UI/UX Pro Max skill）· DM Sans／Space Grotesk 字体堆疊 · 4/3/2/1 欄響應式 grid · 16px 內文 · 內嵌動畫（IntersectionObserver／打字機／計數器，無外部請求）· 縮圖：絕對網址 ×22
+</div>
+
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll-reveal：IntersectionObserver，stagger 由 data-aos-delay，完成後清掉內聯樣式避免干擾 hover */
+  var els = Array.prototype.slice.call(document.querySelectorAll('[data-aos]'));
+  function show(el, delay) {
+    if (reduce) { el.style.opacity = 1; return; }
+    el.style.transition = 'opacity .55s ease ' + delay + 'ms, transform .55s ease ' + delay + 'ms';
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(18px)';
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      el.style.opacity = 1; el.style.transform = '';
+      setTimeout(function () { el.style.transition = ''; el.style.opacity = ''; el.style.transform = ''; }, 700 + delay);
+    }); });
+  }
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.style.opacity = 1; }); }
+  else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { io.unobserve(en.target); show(en.target, parseInt(en.target.dataset.aosDelay || 0, 10)); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* 打字機（無外部函式庫） */
+  var strings = ['本地端 AI 助理，跑在你自己的 Mac mini 上。',
+                 '22 個 repo、真實縮圖、全部自己抓自己畫。',
+                 'Prefill ~1,748 tok/s · Decode ~28 tok/s。',
+                 '從 Keras 到 LLM，你的學習軌跡我都整理好了。'];
+  var typed = document.getElementById('typed');
+  if (typed && !reduce) {
+    var si = 0, ci = 0, del = false;
+    (function tick() {
+      var s = strings[si];
+      if (!del) { ci++; if (ci === s.length) { del = true; return setTimeout(tick, 1800); } }
+      else { ci--; if (ci === 0) { del = false; si = (si + 1) % strings.length; } }
+      typed.textContent = s.slice(0, ci);
+      setTimeout(tick, del ? 16 : 34);
+    })();
+  } else if (typed) { typed.textContent = strings[0]; }
+
+  /* 計數動畫（easeOutQuart） */
+  function countUp(el) {
+    var target = parseInt(el.dataset.count, 10);
+    if (reduce) { el.textContent = target.toLocaleString('en-US'); return; }
+    var start = null, dur = 1600;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(target * e).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('.num').forEach(countUp);
+})();
+</script>
+</body>
+</html>
